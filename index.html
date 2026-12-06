@@ -189,7 +189,7 @@ async function push(){if(pushing||!S)return;pushing=true;dirty=false;const body=
 async function pull(first){let d;try{const r=await fetch(sheetUrl(),{cache:"no-store"});if(r.status===401||r.status===403)d=null;else if(!r.ok)throw new Error("http");else d=await r.json();}
   catch(e){if(!S)gate("Could not reach your saved sheet. Check your connection, then reload.");else setCloud("Offline. Changes are saved on this device for now.");return;}
   if(!d||typeof d.json!=="string"){if(!S||first)gate("That sheet link is not recognised. Check the link you were sent.");return;}
-  if(!S||(d.t||0)>(S.savedAt||0)){if(dirty&&S)return;try{const n=JSON.parse(d.json);if(n&&n.heroes&&n.heroes.length){S=n;S.savedAt=d.t||1;try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}render();if(!S.seenHelp)help();}}catch(e){}}
+  if(!S||(d.t||0)>(S.savedAt||0)){if(dirty&&S)return;try{const n=JSON.parse(d.json);if(n&&n.heroes&&n.heroes.length){S=n;S.savedAt=d.t||1;try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}render();if(!helpSeen())help();}}catch(e){}}
   else if((S.savedAt||0)>(d.t||0)){dirty=true;push();return;}
   setCloud("All changes saved online");}
 function gate(msg){const i=h("input",{id:"gate-in",type:"text",placeholder:"Paste your sheet link here","aria-label":"Sheet link"});
@@ -199,7 +199,7 @@ function gate(msg){const i=h("input",{id:"gate-in",type:"text",placeholder:"Past
         try{localStorage.setItem("sob-cloud-key",m[m.length-1]);}catch(e){}location.hash="k="+m[m.length-1];location.reload();}})))));}
 function cloudStart(){if(!CLOUD.key){gate("Open the link you were sent for your hero. If you opened this from your Home Screen and see this, paste that link below once.");return;}
   try{localStorage.setItem("sob-cloud-key",CLOUD.key);}catch(e){}
-  if(S){render();if(!S.seenHelp)help();}else document.getElementById("app").replaceChildren(h("div",{class:"band"},h("div",{class:"in"},h("div",{class:"top"},h("h1",{text:"Loading your sheet..."})))));
+  if(S){render();if(!helpSeen())help();}else document.getElementById("app").replaceChildren(h("div",{class:"band"},h("div",{class:"in"},h("div",{class:"top"},h("h1",{text:"Loading your sheet..."})))));
   pull(true);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull();});window.addEventListener("online",()=>{if(dirty)push();});}
 const get=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
@@ -370,6 +370,7 @@ function scanClass(){pick(async f=>{toast("Reading the class card...");const big
     applyCard({base:b,keywords:typeof j.keywords==="string"?j.keywords:"",abilities:(Array.isArray(j.abilities)?j.abilities:[]).filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,effect:String(a.effect||"")})),start:typeof j.start==="string"?j.start:""});
     toast("Filled in from the class card. Check every number, then save it as the class card.");}catch(e){scanFail(e);}});}
 if(HOSTED)window.claude.use("sample").then(async s=>{if(!s)return;try{const l=await s.limits();if(l&&l.images){sample=s;render();}}catch(e){}});
+const helpSeen=()=>CLOUD?!!lsGet(LS+"-help"):!!S.seenHelp;
 function help(){const steps=CLOUD?[
     ["Your hero is already here","It was typed in from your paper sheet. Read the yellow note at the top, fix anything that is off, then tap Got it."],
     ["Tap any box to change it","During play, use the + and \u2212 buttons for Health, Sanity, Grit, Corruption, Gold and Dark Stone."],
@@ -391,7 +392,7 @@ function help(){const steps=CLOUD?[
     ["Photos","Add photo attaches a picture of the card to an item or weapon. You still type the name and effect."],
     ["Save to file after each session","Tap Save to file. It downloads a fresh copy of this sheet with everything in it. Next time, open the newest copy."],
     ["Move or share a hero","Backup / share gives you text to copy. Paste it into another copy of the sheet and tap Load pasted text."]];
-  const done=()=>{o.remove();if(!S.seenHelp){S.seenHelp=true;save();}};
+  const done=()=>{o.remove();if(CLOUD){try{localStorage.setItem(LS+"-help","1");}catch(e){}}else if(!S.seenHelp){S.seenHelp=true;save();}};
   const o=overlay(h("h2",{text:"How to use this sheet"}),h("ol",{style:"margin:0;padding-left:1.2em;display:grid;gap:8px"},steps.map(([t,d])=>h("li",null,h("strong",{text:t+". "}),d))),
     h("p",{class:"note",style:"margin:0",text:"You can reopen this any time with How to use at the top."}),h("button",{class:"pri",type:"button",text:"Start",onclick:done}));}
 // Save to file: downloads a fresh copy of this page with every hero stored inside it.
@@ -414,7 +415,7 @@ function backup(){const ta=h("textarea",{id:"bk-text","aria-label":"Backup text"
       h("button",{type:"button",text:"Load pasted text",onclick:()=>doImport(ta.value)}),
       h("button",{type:"button",text:"Load from file",onclick:()=>{pj.value="";pj.click();}}),
       h("button",{class:"ghost",type:"button",text:"Close",onclick:()=>o.remove()})));}
-if(CLOUD)cloudStart();else{render();if(!S.seenHelp)help();}
+if(CLOUD)cloudStart();else{render();if(!helpSeen())help();}
 </script>
 </body>
 </html>
