@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brimstone">
+<meta name="theme-color" content="#2d3136">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<title>Brimstone Posse Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ledger page. Dark class-colored band on top, paper cards below in two columns that stack on phones. */
+:root{
+  color-scheme:light;
+  --paper:#e9dfc8; --card:#f7f1e1; --ink:#2a2118; --muted:#6b5e4c; --line:#c8b792;
+  --band:#3a352e; --accent:#7a6a55; --good:#3f6b3a; --bad:#9a2f22;
+  --display:"Rye","Rockwell","Georgia",serif;
+  --body:"Alegreya Sans","Segoe UI",system-ui,sans-serif;
+}
+body[data-cls="gunslinger"]{--band:#2d3136;--accent:#96661d}
+body[data-cls="marshal"]{--band:#1d2c47;--accent:#4f6077}
+body[data-cls="saloon"]{--band:#571b2c;--accent:#a8415d}
+body[data-cls="bandido"]{--band:#3a1810;--accent:#b84a17}
+body[data-cls="lawman"]{--band:#48321f;--accent:#80602f}
+body[data-cls="rancher"]{--band:#2f402b;--accent:#56732f}
+body[data-cls="scout"]{--band:#1a4444;--accent:#a06f1c}
+body[data-cls="preacher"]{--band:#19181d;--accent:#644383}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.4 var(--body);font-variant-numeric:tabular-nums;
+  background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(90,70,40,.06) 27px 28px)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:#fffdf6;border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-width:0;width:100%}
+textarea{resize:vertical;min-height:2.6em}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.band input,.band select{color:var(--ink)}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{cursor:pointer;border:1px solid var(--band);background:var(--card);border-radius:4px;padding:7px 12px;font-weight:700}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.ghost{border-color:var(--line);font-weight:500}
+button.x{border:none;background:none;color:var(--bad);padding:4px 8px;font-size:1.1rem}
+.band{background:var(--band);color:#f4ead2;padding:14px 16px 16px;border-bottom:5px double var(--accent)}
+.band .in,.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.top h1{font-size:1.35rem;flex:1 1 220px;letter-spacing:.03em}
+.top select{width:auto;max-width:100%;flex:1 1 160px;background:#fffdf6;color:var(--ink)}
+.band button{background:transparent;color:#f4ead2;border-color:rgba(244,234,210,.5)}
+.band button.pri{background:var(--accent);border-color:var(--accent)}
+.ident{display:grid;grid-template-columns:2fr 1.5fr 1fr 1.6fr .7fr 1.1fr;gap:10px;margin-top:12px}
+.ident label span{color:#d9cba8}
+.cloud{font-size:.85rem;color:#d9cba8;margin-top:8px;min-height:1.2em}
+.hero{display:flex;gap:14px;align-items:center;margin-top:12px}
+.port{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);box-shadow:0 0 0 3px rgba(244,234,210,.35);flex:none;cursor:zoom-in}
+.port.none{display:grid;place-items:center;font-family:var(--display);font-size:2.2rem;background:rgba(244,234,210,.12);cursor:default}
+.clsname{font-family:var(--display);font-size:2rem;line-height:1.1;color:#fff;letter-spacing:.04em}
+.clsname small{font-family:var(--body);font-size:.85rem;color:#d9cba8;letter-spacing:0;margin-left:8px}
+.wrap{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.col{display:grid;gap:16px;min-width:0}
+section{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--band);border-radius:4px;padding:12px 14px 14px;min-width:0}
+section>h2{font-size:1.05rem;color:var(--band);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;letter-spacing:.04em}
+section>h2 button{font-family:var(--body);font-size:.85rem;padding:4px 10px}
+label{display:grid;gap:2px;min-width:0}
+label>span,.lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.note{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.banner{grid-column:1/-1;background:#fff6d6;border:1px solid var(--accent);border-left:6px solid var(--accent);border-radius:4px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.trk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.t{border:1px solid var(--line);border-radius:6px;padding:8px;background:#fffdf6;text-align:center;min-width:0}
+.t .row{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:4px}
+.t input{width:3.4em;text-align:center;font-size:1.5rem;font-weight:700;padding:2px;border-color:transparent;background:transparent}
+.t .max{color:var(--muted);font-weight:700;white-space:nowrap}
+.t.low{border-color:var(--bad);background:#fbe9e4}
+.st{width:34px;height:34px;padding:0;border-radius:50%;font-size:1.15rem;line-height:1;flex:none}
+.t .full{font-size:.72rem;padding:2px 8px;margin-top:6px;font-weight:500}
+.purse{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.purse .row{display:flex;gap:4px;align-items:center}
+.purse input{text-align:center;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.s{text-align:center;min-width:0}
+.s input{text-align:center;font-size:1.25rem;font-weight:700;border-radius:999px;padding:8px 2px;border:2px solid var(--band)}
+.s .tot{display:block;font-size:.78rem;font-weight:700;color:var(--good);min-height:1.1em}
+.sub{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sub input{text-align:center;font-weight:700}
+.list{display:grid;gap:10px}
+.it{border:1px solid var(--line);border-radius:6px;padding:10px;background:#fffdf6;display:grid;gap:8px;min-width:0}
+.it.off{opacity:.62}
+.r{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.r>label{flex:1 1 70px}
+.r>.grow{flex:4 1 180px}
+.r>.tiny{flex:0 1 64px}
+.chk{display:flex;grid-auto-flow:column;align-items:center;gap:6px;font-weight:700}
+.chk input{width:20px;height:20px;flex:none}
+.mods{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mod{display:flex;align-items:center;gap:2px;border:1px solid var(--good);border-radius:999px;padding:2px 2px 2px 8px;background:#eef4e6}
+.mod select,.mod input{border:none;background:transparent;padding:2px;width:auto}
+.mod input{width:3.2em;text-align:center;font-weight:700}
+.photo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.photo img{width:64px;height:64px;object-fit:cover;border-radius:4px;border:1px solid var(--line);cursor:zoom-in;max-width:100%}
+.cyl{position:relative;width:210px;height:210px;border-radius:50%;margin:4px auto 10px;background:radial-gradient(circle,#8d8f92 0 12%,#5d6065 13% 100%);border:4px solid #3a3d42;max-width:100%}
+.cyl button{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;padding:0;font-size:.62rem;line-height:1.05;font-weight:700;border:3px solid #6b4a12;background:#c99a3c;color:#2a1c05}
+.cyl button.ric{background:#8fae6a;border-color:#3f5a24}
+.cyl button.spc{background:#b9a6d6;border-color:#4d3a73}
+.cyl button.out{background:#2b2d31;color:#8a8d92;border-color:#1c1d20;text-decoration:line-through}
+.cylbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ovl{position:fixed;inset:0;background:rgba(20,15,8,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.dlg{background:var(--card);border-radius:6px;border-top:5px solid var(--accent);padding:16px;width:min(640px,100%);max-height:90vh;overflow:auto;display:grid;gap:10px}
+.dlg textarea{min-height:150px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.dlg img{max-width:100%;border-radius:4px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:6px;z-index:30;max-width:calc(100% - 32px);display:none;border:1px solid var(--accent)}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.ident{grid-template-columns:1fr 1fr}.ident .wide{grid-column:1/-1}}
+@media (max-width:520px){.trk{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr)}.sub{grid-template-columns:1fr 1fr}.bag{grid-template-columns:1fr 1fr}.purse{grid-template-columns:1fr}.clsname{font-size:1.6rem}}
+@media print{
+  body{background:#fff}.band{background:#fff!important;color:#000;border-bottom:3px double #000}
+  .band *{color:#000!important}.noprint,button{display:none!important}
+  section{break-inside:avoid;border-color:#999}.wrap{gap:10px;padding:8px}
+  input,select,textarea{border-color:#bbb;background:#fff}
+}
+</style>
+</head>
+<body data-cls="gunslinger">
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="pick" accept="image/*" hidden>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="pickjson" accept=".json,application/json,text/plain" hidden>
+<script id="embedded" type="application/json"></script>
+<script>
+"use strict";
+let LS="sob-posse-sheet-v1";
+const CLOUD_URL="https://shadows-of-brimstone-sheets-default-rtdb.firebaseio.com";
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}};
+const CLOUD=CLOUD_URL?{url:CLOUD_URL,key:(location.hash.match(/k=([\w-]{20,})/)||[])[1]||lsGet("sob-cloud-key")||""}:null;
+if(CLOUD&&CLOUD.key)LS+="-"+CLOUD.key.slice(0,12);
+let cloudMsg="",pushT=0,pushing=false,dirty=false;
+const HOSTED=!!(window.claude&&typeof window.claude.use==="function");
+const SKILLS=[["agi","Agility"],["cun","Cunning"],["spi","Spirit"],["str","Strength"],["lor","Lore"],["luck","Luck"]];
+const MODS={agi:"Agility",cun:"Cunning",spi:"Spirit",str:"Strength",lor:"Lore",luck:"Luck",init:"Initiative",move:"Move",combat:"Combat",maxGrit:"Max Grit",health:"Health",sanity:"Sanity"};
+const BULLETS=["Dead Eye","Ricochet","Special"];
+// Only the Gunslinger numbers are taken from a real class card. The others start blank on purpose: fill them from your card once and save.
+const CLASSES=[
+ {id:"gunslinger",name:"Gunslinger",set:"City of the Ancients",card:{keywords:"Showman",
+   base:{agi:3,cun:3,spi:2,str:2,lor:2,luck:4,init:6,combat:1,maxGrit:2,health:10,sanity:12,defense:"5+",willpower:"4+",range:"3+",melee:"5+"},
+   abilities:[{name:"Quick and the Dead",effect:"Uses the Six Shooter Template, fully loaded with 6 Dead Eye Shots at the start of each game."},
+              {name:"Dead Eye Shot",effect:"Discard a Dead Eye Shot token for +2 Damage on one Ranged Hit with a Gun. One token per Hit."}],
+   start:"Pistol",tokens:"cyl"}},
+ {id:"marshal",name:"U.S. Marshal",set:"City of the Ancients"},
+ {id:"saloon",name:"Saloon Girl / Piano Player",m:"Piano Player",f:"Saloon Girl",set:"City of the Ancients"},
+ {id:"bandido",name:"Bandido / Bandida",m:"Bandido",f:"Bandida",set:"City of the Ancients"},
+ {id:"lawman",name:"Lawman",set:"Swamps of Death"},
+ {id:"rancher",name:"Rancher",set:"Swamps of Death"},
+ {id:"scout",name:"Indian Scout",set:"Swamps of Death"},
+ {id:"preacher",name:"Preacher / Nun",m:"Preacher",f:"Nun",set:"Swamps of Death"},
+ {id:"custom",name:"Custom class",set:"Your own"}
+];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cyl6=()=>Array.from({length:6},()=>({t:0,on:true}));
+function blankHero(cls){return{id:uid(),name:"",cls:cls||"gunslinger",sex:"m",portrait:"",keywords:"",level:1,xp:0,
+  base:{},cur:{health:"",sanity:"",grit:1,corruption:0},corruptionMax:"",gold:0,darkstone:0,carryMax:"",
+  abilities:[],items:[],weapons:[],injuries:[],upgrades:[],counters:[],cyl:cyl6(),
+  bag:{size:"",bandages:0,whiskey:0,tonic:0,herbs:0,dynamite:0,other:"",satchel:false,cask:false},bounties:"",notes:""};}
+function posse(){return[];}
+let S=load(),H,sample=null,cylEdit=false;
+function load(){let s=null,emb=null;try{s=JSON.parse(localStorage.getItem(LS));}catch(e){}
+  try{const t=document.getElementById("embedded").textContent.trim();if(t)emb=JSON.parse(t);}catch(e){}
+  if(emb&&emb.heroes&&emb.heroes.length&&(!(s&&s.heroes&&s.heroes.length)||(emb.savedAt||0)>(s.savedAt||0)))s=emb;
+  if(CLOUD)return s&&s.heroes&&s.heroes.length?s:null;
+  if(!(s&&s.heroes&&s.heroes.length)){const p=posse();return{heroes:p,active:p[0].id,cards:{},seed2:true};}
+  if(!s.seed2){const have=new Set(s.heroes.map(x=>x.name));posse().forEach(x=>{if(!have.has(x.name))s.heroes.push(x);});s.seed2=true;}
+  return s;}
+let saveWarned=false;
+function save(){S.savedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){if(!saveWarned&&!CLOUD){saveWarned=true;toast("This browser could not save. Use Backup to copy your heroes out. Removing photos frees space.");}}
+  if(CLOUD&&CLOUD.key){dirty=true;clearTimeout(pushT);pushT=setTimeout(push,1200);setCloud("Saving...");}}
+function setCloud(m){cloudMsg=m;const e=document.getElementById("cloud");if(e)e.textContent=m;}
+const sheetUrl=()=>CLOUD.url+"/sheets/"+CLOUD.key+".json";
+async function push(){if(pushing||!S)return;pushing=true;dirty=false;const body=JSON.stringify({json:JSON.stringify(S),t:S.savedAt||Date.now()});
+  try{if(body.length>1450000)throw new Error("big");const r=await fetch(sheetUrl(),{method:"PUT",headers:{"Content-Type":"application/json"},body});if(!r.ok)throw new Error("http "+r.status);
+    setCloud(dirty?"Saving...":"All changes saved online");}
+  catch(e){dirty=true;setCloud(e.message==="big"?"Too many photos to save online. Remove a few photos.":"Saved on this device. Will save online when the connection is back.");}
+  pushing=false;if(dirty&&navigator.onLine!==false){clearTimeout(pushT);pushT=setTimeout(push,20000);}}
+async function pull(first){let d;try{const r=await fetch(sheetUrl(),{cache:"no-store"});if(r.status===401||r.status===403)d=null;else if(!r.ok)throw new Error("http");else d=await r.json();}
+  catch(e){if(!S)gate("Could not reach your saved sheet. Check your connection, then reload.");else setCloud("Offline. Changes are saved on this device for now.");return;}
+  if(!d||typeof d.json!=="string"){if(!S||first)gate("That sheet link is not recognised. Check the link you were sent.");return;}
+  if(!S||(d.t||0)>(S.savedAt||0)){if(dirty&&S)return;try{const n=JSON.parse(d.json);if(n&&n.heroes&&n.heroes.length){S=n;S.savedAt=d.t||1;try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}render();if(!S.seenHelp)help();}}catch(e){}}
+  else if((S.savedAt||0)>(d.t||0)){dirty=true;push();return;}
+  setCloud("All changes saved online");}
+function gate(msg){const i=h("input",{id:"gate-in",type:"text",placeholder:"Paste your sheet link here","aria-label":"Sheet link"});
+  document.getElementById("app").replaceChildren(h("div",{class:"band"},h("div",{class:"in"},h("div",{class:"top"},h("h1",{text:"Brimstone Posse Sheet"})))),
+    h("div",{class:"wrap"},h("section",{style:"grid-column:1/-1"},h("h2",null,h("span",{text:"Open your sheet"})),h("p",{style:"margin-top:0",text:msg}),
+      h("div",{class:"r"},h("label",{class:"grow"},h("span",{text:"Your sheet link"}),i),h("button",{class:"pri",type:"button",text:"Open",onclick:()=>{const m=i.value.match(/[\w-]{20,}/g);if(!m){toast("That does not look like a sheet link.");return;}
+        try{localStorage.setItem("sob-cloud-key",m[m.length-1]);}catch(e){}location.hash="k="+m[m.length-1];location.reload();}})))));}
+function cloudStart(){if(!CLOUD.key){gate("Open the link you were sent for your hero. If you opened this from your Home Screen and see this, paste that link below once.");return;}
+  try{localStorage.setItem("sob-cloud-key",CLOUD.key);}catch(e){}
+  if(S){render();if(!S.seenHelp)help();}else document.getElementById("app").replaceChildren(h("div",{class:"band"},h("div",{class:"in"},h("div",{class:"top"},h("h1",{text:"Loading your sheet..."})))));
+  pull(true);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull();});window.addEventListener("online",()=>{if(dirty)push();});}
+const get=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+function set(o,p,v){const ks=p.split(".");const l=ks.pop();const t=ks.reduce((a,k)=>(a[k]??={}),o);t[l]=v;}
+const num=v=>{const n=Number(v);return isFinite(n)?n:0;};
+function bonus(stat){return H.items.reduce((a,i)=>i.on?a+(i.mods||[]).reduce((b,m)=>m.stat===stat?b+num(m.amount):b,0):a,0);}
+const total=stat=>num(H.base[stat])+bonus(stat);
+const card=id=>S.cards[id]||(CLASSES.find(c=>c.id===id)||{}).card||null;
+const clsOf=id=>CLASSES.find(c=>c.id===id)||CLASSES[CLASSES.length-1];
+const cn=x=>{const c=clsOf(x.cls);return c[x.sex]||c.name;};
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",4500);}
+function h(tag,a,...c){const e=document.createElement(tag);a=a||{};for(const k in a){const v=a[k];if(v==null||v===false)continue;
+  if(k==="class")e.className=v;else if(k==="text")e.textContent=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);
+  else if(k==="value")e.value=v;else if(k==="checked")e.checked=!!v;else e.setAttribute(k,v===true?"":v);}
+  for(const x of c.flat(9)){if(x==null||x===false)continue;e.append(x.nodeType?x:document.createTextNode(String(x)));}return e;}
+const fid=p=>"f-"+p.replace(/\./g,"-");
+function inp(p,o){o=o||{};const v=get(H,p);return h(o.area?"textarea":"input",{id:fid(p),"data-k":p,type:o.area?null:(o.type||"text"),inputmode:o.type==="number"?"numeric":null,
+  value:v==null?"":v,placeholder:o.ph,"aria-label":o.aria,rows:o.area?2:null});}
+const field=(label,p,o)=>h("label",{class:(o&&o.cls)||null},h("span",{text:label}),inp(p,o));
+function sel(p,opts,aria){const s=h("select",{id:fid(p),"data-k":p,"aria-label":aria},opts.map(([v,t])=>h("option",{value:v,text:t})));s.value=get(H,p)??"";return s;}
+const stepBtn=(p,d,t)=>h("button",{class:"st noprint",type:"button","data-step":p,"data-d":d,"aria-label":(d<0?"Decrease ":"Increase ")+t,text:d<0?"−":"+"});
+function sec(title,body,btn){return h("section",null,h("h2",null,h("span",{text:title}),btn||null),body);}
+const addBtn=(t,fn)=>h("button",{class:"ghost noprint",type:"button",onclick:fn,text:t});
+function rm(arr,i){arr.splice(i,1);save();render();}
+function add(arr,o){arr.push(o);save();render();}
+
+function render(){
+  H=S.heroes.find(x=>x.id===S.active)||S.heroes[0];S.active=H.id;document.body.dataset.cls=H.cls;
+  const c=clsOf(H.cls),cd=card(H.cls);
+  const hs=h("select",{id:"hero-sel","aria-label":"Choose hero",onchange:e=>{S.active=e.target.value;save();render();}},
+    S.heroes.map(x=>h("option",{value:x.id,text:(x.name||"Unnamed hero")+" · "+cn(x)})));hs.value=H.id;
+  const band=h("div",{class:"band"},h("div",{class:"in"},
+    h("div",{class:"top"},h("h1",{text:"Brimstone Posse Sheet"}),hs,
+      h("button",{class:"pri noprint",type:"button",text:"New hero",onclick:()=>{const n=blankHero(H.cls);S.heroes.push(n);S.active=n.id;save();render();toast("New hero added. Pick a class, then Apply class card.");}}),
+      HOSTED?null:h("button",{class:"pri noprint",type:"button",text:"Save to file",onclick:saveFile}),
+      h("button",{class:"noprint",type:"button",text:"Backup / share",onclick:backup}),
+      HOSTED?null:h("button",{class:"noprint",type:"button",text:"Print",onclick:()=>window.print()}),
+      h("button",{class:"noprint",type:"button",text:"Delete hero",onclick:delHero}),
+      h("button",{class:"noprint",type:"button",text:"How to use",onclick:help})),
+    CLOUD?h("div",{id:"cloud",class:"cloud",role:"status",text:cloudMsg}):null,
+    h("div",{class:"hero"},H.portrait?h("img",{class:"port",src:H.portrait,alt:"Portrait of "+(H.name||"hero"),onclick:()=>zoom({name:H.name,photo:H.portrait})}):h("div",{class:"port none","aria-hidden":"true",text:(H.name||"?").trim().charAt(0).toUpperCase()||"?"}),
+      h("div",null,h("div",{class:"clsname"},cn(H),h("small",{text:c.set})),
+        h("div",{class:"r noprint",style:"margin-top:6px"},h("button",{type:"button",text:H.portrait?"Replace portrait":"Add portrait photo",onclick:()=>pick(async f=>{H.portrait=(await shrink(f,480,.7)).url;save();render();})}),
+          H.portrait?h("button",{type:"button",text:"Remove portrait",onclick:()=>{H.portrait="";save();render();}}):null))),
+    h("div",{class:"ident"},field("Name","name",{cls:"wide"}),
+      h("label",null,h("span",{text:"Class"}),sel("cls",CLASSES.map(x=>[x.id,x.name]),"Class")),
+      h("label",null,h("span",{text:"Version"}),(()=>{const s=sel("sex",[["m","Male"],["f","Female"]],"Hero version");s.dataset.re="1";return s;})()),
+      field("Keywords","keywords"),field("Level","level",{type:"number"}),
+      h("label",null,h("span",{text:"XP"}),h("div",{style:"display:flex;gap:4px;align-items:center"},stepBtn("xp",-5,"XP"),inp("xp",{type:"number"}),stepBtn("xp",5,"XP"))))));
+  const cardSec=sec("Class card",[
+    h("p",{class:"note",style:"margin-top:0",text:cd?"Starting numbers for "+c.name+" are stored. Apply them to a new hero, then edit anything as you level.":
+      "No starting numbers stored for "+c.name+" yet. Enter them from your class card below, then save them so every new "+c.name+" starts filled in."}),
+    h("div",{class:"r noprint",style:"margin-top:8px"},
+      cd?h("button",{class:"pri",type:"button",text:"Apply class card to this hero",onclick:()=>applyCard(cd)}):null,
+      h("button",{class:"ghost",type:"button",text:"Save this hero's numbers as the "+c.name+" card",onclick:saveCard}),
+      sample?h("button",{class:"ghost",type:"button",text:"Fill from class card photo",onclick:scanClass}):null)]);
+  const trk=(k,label,maxStat)=>h("div",{class:"t","data-trk":k},h("div",{class:"lab",text:label}),
+    h("div",{class:"row"},stepBtn("cur."+k,-1,label),inp("cur."+k,{type:"number",aria:"Current "+label}),stepBtn("cur."+k,1,label)),
+    h("div",{class:"max","data-max":maxStat||k}),
+    maxStat&&k!=="grit"?h("button",{class:"ghost full noprint",type:"button",text:"Restore full",onclick:()=>{H.cur[k]=total(maxStat);save();render();}}):null);
+  const purse=(p,label,d)=>h("label",null,h("span",{text:label}),h("div",{class:"row"},stepBtn(p,-d,label),inp(p,{type:"number"}),stepBtn(p,d,label)));
+  const live=sec("In play",[h("div",{class:"trk"},trk("health","Health","health"),trk("sanity","Sanity","sanity"),trk("grit","Grit","maxGrit"),trk("corruption","Corruption")),
+    h("div",{class:"purse"},purse("gold","Gold $",25),purse("darkstone","Dark Stone",1),field("Corruption limit","corruptionMax",{type:"number"}))]);
+  const stat=(k,l)=>h("label",{class:"s"},h("span",{text:l}),inp("base."+k,{type:"number"}),h("span",{class:"tot","data-total":k}));
+  const stats=sec("Attributes",[h("div",{class:"stats"},SKILLS.map(([k,l])=>stat(k,l))),
+    h("div",{class:"stats",style:"margin-top:10px"},stat("init","Initiative"),stat("move","Move"),stat("combat","Combat"),stat("maxGrit","Max Grit"),stat("health","Max Health"),stat("sanity","Max Sanity")),
+    h("div",{class:"sub"},field("To hit: range","base.range",{ph:"3+"}),field("To hit: melee","base.melee",{ph:"5+"}),field("Defense","base.defense",{ph:"5+"}),field("Willpower","base.willpower",{ph:"4+"}),
+      field("Armor","base.armor",{ph:"none"}),field("Spirit armor","base.spiritArmor",{ph:"none"})),
+    h("p",{class:"note",text:"Type each base number. Bonuses from equipped items are added for you and shown in green."})]);
+  const tokens=sec("Class tokens",[
+    (cd&&cd.tokens==="cyl")||H.cls==="gunslinger"?[h("div",{class:"cyl"},H.cyl.map((b,i)=>{const a=(i*60-90)*Math.PI/180;
+      return h("button",{type:"button",class:(b.on?"":"out ")+(b.t===1?"ric":b.t===2?"spc":""),style:"left:"+(50+33*Math.cos(a))+"%;top:"+(50+33*Math.sin(a))+"%",
+        "aria-label":"Chamber "+(i+1)+": "+BULLETS[b.t]+(b.on?" loaded":" spent"),text:BULLETS[b.t],onclick:()=>{if(cylEdit)b.t=(b.t+1)%3;else b.on=!b.on;save();render();}});})),
+      h("div",{class:"cylbar noprint"},h("button",{class:"pri",type:"button",text:"Reload all",onclick:()=>{H.cyl.forEach(b=>b.on=true);save();render();}}),
+        h("button",{class:"ghost",type:"button",text:cylEdit?"Done changing bullets":"Change bullet types",onclick:()=>{cylEdit=!cylEdit;render();}})),
+      h("p",{class:"note",text:cylEdit?"Tap a chamber to switch it between Dead Eye, Ricochet and Special.":"Tap a bullet to spend it. Tap again to put it back."})]:null,
+    h("div",{class:"list",style:"margin-top:10px"},H.counters.map((t,i)=>h("div",{class:"r"},h("label",{class:"grow"},h("span",{text:"Token"}),inp("counters."+i+".name",{ph:"Faith, Fury, sermon uses..."})),
+      h("label",{class:"tiny"},h("span",{text:"Have"}),inp("counters."+i+".cur",{type:"number"})),stepBtn("counters."+i+".cur",-1,"token"),stepBtn("counters."+i+".cur",1,"token"),
+      h("label",{class:"tiny"},h("span",{text:"Max"}),inp("counters."+i+".max",{type:"number"})),h("button",{class:"x noprint",type:"button","aria-label":"Remove token",text:"×",onclick:()=>rm(H.counters,i)}))))
+    ],addBtn("Add token counter",()=>add(H.counters,{name:"",cur:0,max:""})));
+  const weapons=sec("Weapons",h("div",{class:"list"},H.weapons.length?H.weapons.map((w,i)=>h("div",{class:"it"},h("div",{class:"r"},
+      h("label",{class:"grow"},h("span",{text:"Name"}),inp("weapons."+i+".name")),h("label",{class:"tiny"},h("span",{text:"Range"}),inp("weapons."+i+".range")),
+      h("label",{class:"tiny"},h("span",{text:"Shots"}),inp("weapons."+i+".shots")),h("button",{class:"x noprint",type:"button","aria-label":"Remove weapon",text:"×",onclick:()=>rm(H.weapons,i)})),
+      h("label",null,h("span",{text:"Effect"}),inp("weapons."+i+".effect",{area:true})),photoRow(w,"weapons",i))):h("p",{class:"note",text:"No weapons yet."})),
+    h("span",null,sample?addBtn("Add from photo",()=>{H.weapons.push({name:"",range:"",shots:"",effect:"",photo:""});save();scanCard("weapons",H.weapons.length-1);}):null," ",addBtn("Add weapon",()=>add(H.weapons,{name:"",range:"",shots:"",effect:"",photo:""}))));
+  const items=sec("Items",[h("div",{class:"r",style:"margin-bottom:10px"},h("div",{class:"grow"},h("div",{class:"lab",text:"Carried weight"}),h("strong",{"data-carry":""})),
+      h("label",{class:"tiny",style:"flex-basis:110px"},h("span",{text:"Weight limit"}),inp("carryMax",{type:"number"}))),
+    h("div",{class:"list"},H.items.length?H.items.map(itemRow):h("p",{class:"note",text:"No items yet."}))],
+    h("span",null,sample?addBtn("Add from photo",()=>{H.items.push(newItem());save();scanCard("items",H.items.length-1);}):null," ",addBtn("Add item",()=>add(H.items,newItem()))));
+  const pairs=(arr,key,l1,l2)=>h("div",{class:"list"},arr.length?arr.map((x,i)=>h("div",{class:"r"},h("label",{style:"flex:1 1 170px"},h("span",{text:l1}),inp(key+"."+i+".name")),
+    h("label",{class:"grow"},h("span",{text:l2}),inp(key+"."+i+".effect",{area:true})),h("button",{class:"x noprint",type:"button","aria-label":"Remove",text:"×",onclick:()=>rm(arr,i)}))):h("p",{class:"note",text:"None yet."}));
+  const abil=sec("Abilities",pairs(H.abilities,"abilities","Name","Effect"),addBtn("Add ability",()=>add(H.abilities,{name:"",effect:""})));
+  const upg=sec("Level upgrades",pairs(H.upgrades,"upgrades","Roll","Benefit"),addBtn("Add upgrade",()=>add(H.upgrades,{name:"",effect:""})));
+  const inj=sec("Injuries and mutations",pairs(H.injuries,"injuries","Name","Effect"),addBtn("Add",()=>add(H.injuries,{name:"",effect:""})));
+  const bag=sec("Side bag",[h("div",{class:"bag"},field("Bag size","bag.size",{type:"number"}),...["bandages","whiskey","tonic","herbs","dynamite"].map(k=>
+      h("label",null,h("span",{text:k}),h("div",{style:"display:flex;gap:4px;align-items:center"},stepBtn("bag."+k,-1,k),inp("bag."+k,{type:"number"}),stepBtn("bag."+k,1,k))))),
+    h("div",{class:"r",style:"margin-top:10px"},h("label",{class:"chk"},h("input",{type:"checkbox",id:"f-bag-satchel","data-k":"bag.satchel",checked:H.bag.satchel}),"Dynamite satchel"),
+      h("label",{class:"chk"},h("input",{type:"checkbox",id:"f-bag-cask","data-k":"bag.cask",checked:H.bag.cask}),"Whiskey cask")),
+    h("div",{style:"margin-top:10px;display:grid;gap:8px"},field("Other tokens","bag.other",{area:true}),field("Bounties","bounties",{area:true}),field("Notes","notes",{area:true}))]);
+  const banner=H.fromPaper?h("div",{class:"banner noprint"},h("span",{text:typeof H.fromPaper==="string"?H.fromPaper:"Doc H. was typed in from your photographed paper sheet. Check Max Grit (entered as 5, plus 1 from the Cowboy Hat), Initiative, and the Cool Hand text against the original."}),
+    h("button",{class:"ghost",type:"button",text:"Got it",onclick:()=>{delete H.fromPaper;save();render();}})):null;
+  document.getElementById("app").replaceChildren(band,h("div",{class:"wrap"},banner,h("div",{class:"col"},live,stats,tokens,weapons,abil),h("div",{class:"col"},cardSec,items,upg,inj,bag)));
+  refresh();
+}
+const newItem=()=>({name:"",effect:"",keywords:"",weight:"",hands:"",slots:"",value:"",on:true,mods:[],photo:""});
+function itemRow(it,i){const p="items."+i;
+  return h("div",{class:"it"+(it.on?"":" off")},
+    h("div",{class:"r"},h("label",{class:"grow"},h("span",{text:"Name"}),inp(p+".name")),
+      h("label",{class:"chk"},h("input",{type:"checkbox",id:fid(p+".on"),"data-k":p+".on","data-re":"1",checked:it.on}),"Equipped"),
+      h("button",{class:"x noprint",type:"button","aria-label":"Remove item",text:"×",onclick:()=>rm(H.items,i)})),
+    h("label",null,h("span",{text:"Effect"}),inp(p+".effect",{area:true})),
+    h("div",{class:"r"},h("label",{class:"grow"},h("span",{text:"Keywords"}),inp(p+".keywords")),h("label",{class:"tiny"},h("span",{text:"Weight"}),inp(p+".weight",{type:"number"})),
+      h("label",{class:"tiny"},h("span",{text:"Hands"}),inp(p+".hands",{type:"number"})),h("label",{class:"tiny"},h("span",{text:"Slots"}),inp(p+".slots",{type:"number"})),
+      h("label",{class:"tiny"},h("span",{text:"Value $"}),inp(p+".value",{type:"number"}))),
+    h("div",{class:"mods"},h("span",{class:"lab",text:"Adds to stats"}),(it.mods||[]).map((m,j)=>h("span",{class:"mod"},sel(p+".mods."+j+".stat",Object.entries(MODS),"Stat"),
+        inp(p+".mods."+j+".amount",{type:"number",aria:"Amount"}),h("button",{class:"x noprint",type:"button","aria-label":"Remove bonus",text:"×",onclick:()=>rm(it.mods,j)}))),
+      addBtn("Add bonus",()=>{(it.mods??=[]).push({stat:"agi",amount:1});save();render();})),
+    photoRow(it,"items",i));
+}
+function photoRow(it,arr,i){return h("div",{class:"photo"},it.photo?h("img",{src:it.photo,alt:"Photo of "+(it.name||"card"),onclick:()=>zoom(it)}):null,
+  h("button",{class:"ghost noprint",type:"button",text:it.photo?"Replace photo":"Add photo",onclick:()=>pick(async f=>{it.photo=(await shrink(f,640,.6)).url;save();render();})}),
+  sample?h("button",{class:"ghost noprint",type:"button",text:"Fill from photo",onclick:()=>scanCard(arr,i)}):null,
+  it.photo?h("button",{class:"ghost noprint",type:"button",text:"Remove photo",onclick:()=>{it.photo="";save();render();}}):null);}
+function refresh(){
+  document.querySelectorAll("[data-total]").forEach(e=>{const k=e.dataset.total,b=bonus(k);e.textContent=b?(b>0?"+":"")+b+" items = "+total(k):"";});
+  document.querySelectorAll("[data-max]").forEach(e=>{const k=e.dataset.max;e.textContent=k==="corruption"?(H.corruptionMax!==""&&H.corruptionMax!=null?"limit "+H.corruptionMax:"points"):"of "+total(k);});
+  document.querySelectorAll("[data-trk]").forEach(e=>{const k=e.dataset.trk;e.classList.toggle("low",(k==="health"||k==="sanity")&&H.cur[k]!==""&&num(H.cur[k])<=2&&total(k)>0);});
+  const c=document.querySelector("[data-carry]");if(c){const w=H.items.reduce((a,i)=>a+num(i.weight),0);c.textContent=w+(H.carryMax!==""&&H.carryMax!=null?" of "+H.carryMax:"");c.style.color=H.carryMax!==""&&w>num(H.carryMax)?"var(--bad)":"";}
+}
+document.addEventListener("input",e=>{const el=e.target,k=el.dataset&&el.dataset.k;if(!k)return;
+  const v=el.type==="checkbox"?el.checked:el.type==="number"?(el.value===""?"":Number(el.value)):el.value;set(H,k,v);save();
+  if(k==="cls"){cylEdit=false;const fresh=!Object.values(H.base).some(x=>x!==""&&x!=null);const cd=card(H.cls);if(fresh&&cd){applyCard(cd);return;}render();return;}
+  if(el.dataset.re)render();else{refresh();if(k==="name"){const o=document.querySelector('#hero-sel option[value="'+H.id+'"]');if(o)o.textContent=(H.name||"Unnamed hero")+" · "+cn(H);}}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-step]");if(!b)return;const p=b.dataset.step,v=Math.max(0,num(get(H,p))+Number(b.dataset.d));set(H,p,v);
+  const i=document.getElementById(fid(p));if(i)i.value=v;save();refresh();});
+function applyCard(cd){Object.assign(H.base,clone(cd.base||{}));if(cd.keywords)H.keywords=cd.keywords;
+  if(cd.abilities&&cd.abilities.length){const have=new Set(H.abilities.map(a=>a.name));cd.abilities.forEach(a=>{if(!have.has(a.name))H.abilities.push(clone(a));});}
+  if(cd.start&&!H.weapons.length&&!H.items.length)cd.start.split(",").forEach(n=>H.weapons.push({name:n.trim(),range:"",shots:"",effect:"Starting item"}));
+  if(cd.tokens==="cyl")H.cyl=cyl6();H.cur.health=total("health")||"";H.cur.sanity=total("sanity")||"";H.cur.grit=1;save();render();toast("Class card applied. Health and Sanity set to full, Grit to 1.");}
+function saveCard(){S.cards[H.cls]={base:clone(H.base),keywords:H.keywords,abilities:clone(H.abilities),start:H.weapons.map(w=>w.name).filter(Boolean).join(", "),tokens:H.cls==="gunslinger"?"cyl":null};
+  save();render();toast("Saved. New "+clsOf(H.cls).name+" heroes can now start from these numbers. It travels with a full backup.");}
+let delArm=0;
+function delHero(){if(Date.now()-delArm>4000){delArm=Date.now();toast("Tap Delete hero again to remove "+(H.name||"this hero")+" for good.");return;}
+  delArm=0;S.heroes=S.heroes.filter(x=>x.id!==H.id);if(!S.heroes.length)S.heroes.push(blankHero("gunslinger"));S.active=S.heroes[0].id;save();render();}
+// Photos
+let pickCb=null;const pickEl=document.getElementById("pick"),camEl=document.getElementById("cam");
+function pick(cb){pickCb=cb;const go=el=>{o.remove();el.value="";el.click();};
+  const o=overlay(h("h2",{text:"Add a photo"}),h("button",{class:"pri",type:"button",text:"Take a photo",onclick:()=>go(camEl)}),
+    h("button",{type:"button",text:"Choose from gallery",onclick:()=>go(pickEl)}),h("button",{class:"ghost",type:"button",text:"Cancel",onclick:()=>o.remove()}));}
+[pickEl,camEl].forEach(el=>el.addEventListener("change",async()=>{const f=el.files[0];if(!f||!pickCb)return;try{await pickCb(f);}catch(e){toast("That photo could not be read. Try a JPEG or PNG.");}}));
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));
+  const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+  const url=c.toDataURL("image/jpeg",q);c.toBlob(b=>res({url,blob:b}),"image/jpeg",q);};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("image"));};im.src=u;});}
+function overlay(...kids){const o=h("div",{class:"ovl",onclick:e=>{if(e.target===o)o.remove();}},h("div",{class:"dlg",role:"dialog","aria-modal":"true"},kids));document.body.append(o);return o;}
+function zoom(it){const o=overlay(h("h2",{text:it.name||"Item"}),h("img",{src:it.photo,alt:""}),h("button",{type:"button",text:"Close",onclick:()=>o.remove()}));}
+// Reading a card with Claude: only on the hosted page, and only when the viewer allows it.
+const ITEM_Q='This photo shows one item, gear or artifact card from the board game Shadows of Brimstone. Read it and reply with only a JSON object and no other text: {"name":string,"keywords":string (the keyword line, comma separated),"effect":string (the rules text, kept short),"weight":number (anvil icons, 0 if none),"hands":number (hand icons, 0 if none),"slots":number (upgrade slots, 0 if none),"value":number (gold value, 0 if none),"range":string (printed Range, "" if none),"shots":string (printed Shots, or Combat for a melee weapon, "" if none),"mods":[{"stat":one of agi|cun|spi|str|lor|luck|init|move|combat|maxGrit|health|sanity,"amount":number}]}. Put in mods only permanent, always-on stat bonuses printed on the card, otherwise an empty array. If no card can be read, reply {"error":"short reason"}.';
+const CLASS_Q='This photo shows a hero class card from the board game Shadows of Brimstone. Read the printed numbers and reply with only a JSON object and no other text: {"keywords":string,"base":{"agi":number,"cun":number,"spi":number,"str":number,"lor":number,"luck":number,"init":number,"combat":number,"maxGrit":number,"health":number,"sanity":number,"defense":string like "4+","willpower":string like "4+","range":string like "4+","melee":string like "4+"},"abilities":[{"name":string,"effect":string (kept short)}],"start":string (starting items, comma separated)}. If a number cannot be read, leave that key out. If no class card can be read, reply {"error":"short reason"}.';
+async function ask(q,blob){const r=await sample(q,{images:[blob],cache:false});const m=(r&&r.text||"").match(/\{[\s\S]*\}/);if(!m)throw new Error("no json");const j=JSON.parse(m[0]);if(j.error)throw new Error(j.error);return j;}
+function scanFail(e){toast(e&&e.code==="rate_limited"?"Too many photo reads for now. Try again in a bit.":e&&e.code==="not_granted"?"Photo reading was not allowed, so nothing was filled in.":"The card could not be read"+(e&&e.message&&e.message.length<80?" ("+e.message+")":"")+". Type it in, or try a sharper photo.");}
+function scanCard(arr,i){pick(async f=>{const it=H[arr][i];if(!it)return;toast("Reading the card...");const big=await shrink(f,1400,.82);it.photo=(await shrink(f,640,.6)).url;save();render();
+  try{const j=await ask(ITEM_Q,big.blob);["name","keywords","effect"].forEach(k=>{if(typeof j[k]==="string")it[k]=j[k];});
+    if(arr==="weapons"){["range","shots"].forEach(k=>{if(j[k]!=null&&j[k]!=="")it[k]=String(j[k]);});delete it.keywords;}
+    else{["weight","hands","slots","value"].forEach(k=>{if(typeof j[k]==="number")it[k]=j[k]||"";});}
+    if(arr==="items"&&Array.isArray(j.mods))it.mods=j.mods.filter(m=>m&&MODS[m.stat]&&isFinite(Number(m.amount))).map(m=>({stat:m.stat,amount:Number(m.amount)}));save();render();toast("Filled in from the photo. Check it against the card.");}catch(e){scanFail(e);}});}
+function scanClass(){pick(async f=>{toast("Reading the class card...");const big=await shrink(f,1500,.85);try{const j=await ask(CLASS_Q,big.blob);const b={};
+    for(const k in (j.base||{})){const v=j.base[k];if(typeof v==="number"||typeof v==="string")b[k]=v;}
+    applyCard({base:b,keywords:typeof j.keywords==="string"?j.keywords:"",abilities:(Array.isArray(j.abilities)?j.abilities:[]).filter(a=>a&&typeof a.name==="string").map(a=>({name:a.name,effect:String(a.effect||"")})),start:typeof j.start==="string"?j.start:""});
+    toast("Filled in from the class card. Check every number, then save it as the class card.");}catch(e){scanFail(e);}});}
+if(HOSTED)window.claude.use("sample").then(async s=>{if(!s)return;try{const l=await s.limits();if(l&&l.images){sample=s;render();}}catch(e){}});
+function help(){const steps=CLOUD?[
+    ["Your hero is already here","It was typed in from your paper sheet. Read the yellow note at the top, fix anything that is off, then tap Got it."],
+    ["Tap any box to change it","During play, use the + and \u2212 buttons for Health, Sanity, Grit, Corruption, Gold and Dark Stone."],
+    ["It saves by itself","Every change is saved online within a couple of seconds. The line under the title tells you when it is saved. Open your link on any phone or computer and your sheet is there."],
+    ["Put it on your Home Screen","iPhone: open this in Safari, tap Share, then Add to Home Screen. Android: open the browser menu, then Add to Home screen or Install app. Then use that icon."],
+    ["Let items do the math","Tick Equipped on what you are carrying. Use Add bonus on an item (say +1 Max Grit) and the sheet adds it to that stat for you."],
+    ["Keep your link private","Anyone who has your link can change your sheet, so do not post it publicly."]
+  ]:HOSTED?[
+    ["Your hero is already here","It was typed in from your paper sheet. Read the yellow note at the top, fix anything that is off, then tap Got it."],
+    ["Tap any box to change it","During play, use the + and \u2212 buttons for Health, Sanity, Grit, Corruption, Gold and Dark Stone. Changes save by themselves."],
+    ["Let items do the math","Tick Equipped on what you are carrying. Use Add bonus on an item (say +1 Max Grit) and the sheet adds it to that stat for you."],
+    ["Add cards with your camera","Tap Add from photo under Items or Weapons, then take a photo of the card. Claude reads it and fills in the entry. It asks your permission the first time. Always check what it filled in. If you do not see that button, reload the page."],
+    ["Use the same device each time","Your sheet is saved in this browser on this device only. It will not follow you to another phone or computer by itself."],
+    ["Keep a backup","Tap Backup / share, then Copy, and paste the text somewhere safe like a notes app. To restore or move your hero, paste that text back in and tap Load pasted text."]
+  ]:[
+    ["Open it in a real browser","Use Chrome or Safari. If you opened this inside a messaging app and buttons do nothing, download the file and open it from your browser."],
+    ["Tap any box to change it","During play, use the + and \u2212 buttons for Health, Sanity, Grit, Corruption, Gold and Dark Stone. Changes save by themselves in this browser."],
+    ["Let items do the math","Tick Equipped on what you are carrying. Use Add bonus on an item (say +1 Max Grit) and the sheet adds it to that stat for you."],
+    ["Photos","Add photo attaches a picture of the card to an item or weapon. You still type the name and effect."],
+    ["Save to file after each session","Tap Save to file. It downloads a fresh copy of this sheet with everything in it. Next time, open the newest copy."],
+    ["Move or share a hero","Backup / share gives you text to copy. Paste it into another copy of the sheet and tap Load pasted text."]];
+  const done=()=>{o.remove();if(!S.seenHelp){S.seenHelp=true;save();}};
+  const o=overlay(h("h2",{text:"How to use this sheet"}),h("ol",{style:"margin:0;padding-left:1.2em;display:grid;gap:8px"},steps.map(([t,d])=>h("li",null,h("strong",{text:t+". "}),d))),
+    h("p",{class:"note",style:"margin:0",text:"You can reopen this any time with How to use at the top."}),h("button",{class:"pri",type:"button",text:"Start",onclick:done}));}
+// Save to file: downloads a fresh copy of this page with every hero stored inside it.
+function saveFile(){save();const d=document.documentElement.cloneNode(true);d.querySelector("#app").innerHTML="";d.querySelectorAll(".ovl").forEach(x=>x.remove());
+  const t=d.querySelector("#toast");t.textContent="";t.removeAttribute("style");d.querySelector("#embedded").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+  const a=h("a",{href:URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+d.outerHTML],{type:"text/html"})),download:"Brimstone Posse Sheet.html"});document.body.append(a);a.click();a.remove();
+  toast("Saved a copy of this sheet with every hero inside it. Open that file to carry on from here.");}
+// Backup, share, restore
+function backup(){const ta=h("textarea",{id:"bk-text","aria-label":"Backup text",spellcheck:"false"});let scope="hero";
+  const fill=()=>{ta.value=JSON.stringify(scope==="hero"?{sob:1,heroes:[H]}:{sob:1,heroes:S.heroes,cards:S.cards});};fill();
+  const pj=document.getElementById("pickjson");
+  const doImport=txt=>{try{const j=JSON.parse(txt);if(!j||!Array.isArray(j.heroes))throw 0;j.heroes.forEach(x=>{const n=Object.assign(blankHero(x.cls),x,{id:uid()});S.heroes.push(n);S.active=n.id;});
+      if(j.cards)Object.assign(S.cards,j.cards);save();o.remove();render();toast(j.heroes.length+" hero"+(j.heroes.length===1?"":"es")+" loaded.");}catch(e){toast("That text is not a Posse Sheet backup.");}};
+  pj.onchange=async()=>{const f=pj.files[0];if(f)doImport(await f.text());};
+  const o=overlay(h("h2",{text:"Backup and share"}),
+    h("p",{class:"note",style:"margin:0",text:"Heroes are saved in this browser only. Copy this text to back a hero up or send it to another player, who pastes it here and taps Load."}),
+    h("div",{class:"r"},h("button",{class:"ghost",type:"button",text:"This hero",onclick:()=>{scope="hero";fill();}}),h("button",{class:"ghost",type:"button",text:"All heroes and class cards",onclick:()=>{scope="all";fill();}})),ta,
+    h("div",{class:"r"},h("button",{class:"pri",type:"button",text:"Copy",onclick:async()=>{try{await navigator.clipboard.writeText(ta.value);toast("Copied.");}catch(e){ta.select();toast("Select the text and copy it by hand.");}}}),
+      HOSTED?null:h("button",{type:"button",text:"Save as file",onclick:()=>{const a=h("a",{href:URL.createObjectURL(new Blob([ta.value],{type:"application/json"})),download:(scope==="hero"?(H.name||"hero"):"posse").replace(/[^\w -]/g,"")+".json"});document.body.append(a);a.click();a.remove();}}),
+      h("button",{type:"button",text:"Load pasted text",onclick:()=>doImport(ta.value)}),
+      h("button",{type:"button",text:"Load from file",onclick:()=>{pj.value="";pj.click();}}),
+      h("button",{class:"ghost",type:"button",text:"Close",onclick:()=>o.remove()})));}
+if(CLOUD)cloudStart();else{render();if(!S.seenHelp)help();}
+</script>
+</body>
+</html>
